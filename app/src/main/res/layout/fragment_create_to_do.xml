@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <variable
+            name="todo"
+            type="com.example.todoapp.model.Todo" />
+        <variable
+            name="listener"
+            type="com.example.todoapp.view.EditTodoListener" />
+    </data>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:context=".view.CreateToDoFragment">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:padding="30dp">
+
+            <TextView
+                android:id="@+id/txtJudulTodo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingBottom="20dp"
+                android:text="New ToDo"
+                android:textSize="48sp" />
+
+            <EditText
+                android:id="@+id/txtTitle"
+                android:text="@={todo.title}"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:hint="enter todo title"
+                android:inputType="text" />
+
+            <EditText
+                android:id="@+id/txtNotes"
+                android:text="@={todo.notes}"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:hint="enter notes"
+                android:inputType="text" />
+
+            <TextView
+                android:id="@+id/textView2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="P R I O R I T Y" />
+
+            <RadioGroup
+                android:id="@+id/radioGroupPriority"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <RadioButton
+                    android:id="@+id/radioHigh"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:checked="@{todo.priority==3?true:false}"
+                    android:onClick="@{listener::onRadioClick}"
+                    android:tag="3"
+                    android:text="High Priority" />
+
+                <RadioButton
+                    android:id="@+id/radioMedium"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:checked="@{todo.priority==2?true:false}"
+                    android:onClick="@{listener::onRadioClick}"
+                    android:tag="2"
+                    android:text="Medium Priority" />
+
+                <RadioButton
+                    android:id="@+id/radioLow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:checked="@{todo.priority==1?true:false}"
+                    android:onClick="@{listener::onRadioClick}"
+                    android:tag="1"
+                    android:text="Low Priority" />
+            </RadioGroup>
+
+            <Button
+                android:id="@+id/btnAdd"
+                android:onClick="@{listener::onClick}"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="right"
+                android:layout_marginTop="20dp"
+                android:text="ADD TO DO" />
+        </LinearLayout>
+    </FrameLayout>
+</layout>

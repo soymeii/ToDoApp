@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/navigation_main"
+    app:startDestination="@id/toDoListFragment">
+
+    <fragment
+        android:id="@+id/toDoListFragment"
+        android:name="com.example.todoapp.view.ToDoListFragment"
+        android:label="To Do List"
+        tools:layout="@layout/fragment_to_do_list">
+        <action
+            android:id="@+id/actionCreateTodo"
+            app:destination="@id/createToDoFragment" />
+        <action
+            android:id="@+id/actionEditTodoFragment"
+            app:destination="@id/editTodoFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/createToDoFragment"
+        android:name="com.example.todoapp.view.CreateToDoFragment"
+        android:label="Create To Do"
+        tools:layout="@layout/fragment_create_to_do" />
+    <fragment
+        android:id="@+id/editTodoFragment"
+        android:name="com.example.todoapp.view.EditTodoFragment"
+        android:label="EditTodoFragment" >
+        <argument
+            android:name="uuid"
+            app:argType="integer" />
+    </fragment>
+</navigation>
